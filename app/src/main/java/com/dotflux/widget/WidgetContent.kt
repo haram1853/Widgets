@@ -1,6 +1,7 @@
 package com.dotflux.widget
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.dp
 import androidx.glance.GlanceComposable
 import androidx.glance.GlanceModifier
 import androidx.glance.ImageProvider
@@ -12,16 +13,15 @@ import androidx.glance.layout.Box
 import androidx.glance.layout.Column
 import androidx.glance.layout.Row
 import androidx.glance.layout.Spacer
-import androidx.glance.layout.defaultWeight
 import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.height
 import androidx.glance.layout.padding
+import androidx.glance.layout.width
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
-import androidx.glance.unit.dp
 
 @Composable
 @GlanceComposable
@@ -43,7 +43,7 @@ fun WidgetContent(time: String, date: String, hour: Int, minute: Int) {
         ) {
             Row(modifier = GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text("D O T F L U X", style = TextStyle(color = white, fontSize = DesignTokens.HeaderSize, fontWeight = FontWeight.Bold))
-                Spacer(GlanceModifier.defaultWeight())
+                Spacer(GlanceModifier.width(8.dp))
                 Text(ThemeEngine.label(hour), style = TextStyle(color = secondary, fontSize = DesignTokens.MetadataSize))
             }
 
@@ -54,21 +54,21 @@ fun WidgetContent(time: String, date: String, hour: Int, minute: Int) {
                     .background(ImageProvider(R.drawable.glass_overlay))
                     .padding(horizontal = DesignTokens.InnerPadding, vertical = 13.dp)
             ) {
-                Text(time, style = TextStyle(color = white, fontSize = DesignTokens.ClockSize, fontWeight = FontWeight.Light))
+                Text(time, style = TextStyle(color = white, fontSize = DesignTokens.ClockSize, fontWeight = FontWeight.Normal))
                 Spacer(GlanceModifier.height(2.dp))
                 Text(date, style = TextStyle(color = secondary, fontSize = DesignTokens.DateSize, fontWeight = FontWeight.Medium))
                 Spacer(GlanceModifier.height(13.dp))
                 Row(modifier = GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Text("◌  +18°", style = TextStyle(color = white, fontSize = DesignTokens.TemperatureSize, fontWeight = FontWeight.Light))
-                    Spacer(GlanceModifier.defaultWeight())
+                    Text("◌  +18°", style = TextStyle(color = white, fontSize = DesignTokens.TemperatureSize, fontWeight = FontWeight.Normal))
+                    Spacer(GlanceModifier.width(8.dp))
                     Text("WEATHER · MOCK", style = TextStyle(color = secondary, fontSize = DesignTokens.MetadataSize))
                 }
             }
 
-            Spacer(GlanceModifier.defaultWeight())
+            Spacer(GlanceModifier.height(18.dp))
             Row(modifier = GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text(ThemeEngine.pulse(minute), style = TextStyle(color = white, fontSize = DesignTokens.MetadataSize, fontWeight = FontWeight.Bold))
-                Spacer(GlanceModifier.defaultWeight())
+                Spacer(GlanceModifier.width(8.dp))
                 Text("DOT MATRIX INTERFACE", style = TextStyle(color = secondary, fontSize = DesignTokens.MetadataSize))
             }
         }

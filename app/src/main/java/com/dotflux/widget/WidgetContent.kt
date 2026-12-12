@@ -21,6 +21,7 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
+import androidx.glance.unit.dp
 
 @Composable
 @GlanceComposable
@@ -41,7 +42,6 @@ fun WidgetContent(time: String, date: String, hour: Int, minute: Int) {
                 .padding(DesignTokens.CardPadding)
         ) {
             Row(modifier = GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                // Spaced uppercase lettering evokes Nothing's instrument-panel language.
                 Text("D O T F L U X", style = TextStyle(color = white, fontSize = DesignTokens.HeaderSize, fontWeight = FontWeight.Bold))
                 Spacer(GlanceModifier.defaultWeight())
                 Text(ThemeEngine.label(hour), style = TextStyle(color = secondary, fontSize = DesignTokens.MetadataSize))
@@ -49,7 +49,6 @@ fun WidgetContent(time: String, date: String, hour: Int, minute: Int) {
 
             Spacer(GlanceModifier.height(14.dp))
 
-            // Translucent bordered panel approximates spatial glass; Glance cannot apply true live blur.
             Column(
                 modifier = GlanceModifier.fillMaxWidth()
                     .background(ImageProvider(R.drawable.glass_overlay))
@@ -68,7 +67,6 @@ fun WidgetContent(time: String, date: String, hour: Int, minute: Int) {
 
             Spacer(GlanceModifier.defaultWeight())
             Row(modifier = GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                // Time Pulse is a low-cost state transition, not a second-by-second animation.
                 Text(ThemeEngine.pulse(minute), style = TextStyle(color = white, fontSize = DesignTokens.MetadataSize, fontWeight = FontWeight.Bold))
                 Spacer(GlanceModifier.defaultWeight())
                 Text("DOT MATRIX INTERFACE", style = TextStyle(color = secondary, fontSize = DesignTokens.MetadataSize))

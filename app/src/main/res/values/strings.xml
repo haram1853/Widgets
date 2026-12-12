@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">DOTFLUX</string>
+    <string name="widget_name">DOTFLUX Hybrid Widget</string>
+    <string name="widget_description">Nothing dots, ColorOS gradients and futuristic glass clock.</string>
+</resources>

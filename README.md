@@ -35,7 +35,7 @@ Not affiliated with Nothing, OPPO, Apple or Samsung.
 
 ## Requirements
 - Android Studio with AGP 8.13.2 support.
-- JDK 17 and Android SDK 36.
+- Gradle 8.13, JDK 17 and Android SDK 36.
 - Minimum Android version: API 23.
 
 ## Dependencies
@@ -52,10 +52,12 @@ Root plugins: AGP 8.13.2, Kotlin 2.2.21 and Kotlin Compose Compiler Gradle plugi
 ```bash
 git clone https://github.com/haram1853/Widgets.git
 cd Widgets
-gradle wrapper --gradle-version 8.13
-./gradlew clean assembleDebug
+# Use Gradle 8.13 with JDK 17
+gradle --no-daemon clean assembleDebug
 ```
-APK: `app/build/outputs/apk/debug/app-debug.apk`
+APK: `app/build/outputs/apk/debug/app-debug.apk`.
+
+GitHub Actions also builds the debug APK on pushes and pull requests to `main`. Open the **Actions → Android CI** workflow to start a manual build and download the `DOTFLUX-debug-apk` artifact.
 
 Install with `adb install -r app/build/outputs/apk/debug/app-debug.apk`, then long-press the home screen → Widgets → DOTFLUX.
 

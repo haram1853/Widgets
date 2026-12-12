@@ -1,6 +1,7 @@
 package com.dotflux.widget
 
 import androidx.compose.runtime.Composable
+import androidx.glance.GlanceComposable
 import androidx.glance.GlanceModifier
 import androidx.glance.ImageProvider
 import androidx.glance.action.clickable
@@ -22,6 +23,7 @@ import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 
 @Composable
+@GlanceComposable
 fun WidgetContent(time: String, date: String, hour: Int, minute: Int) {
     val white = ColorProvider(DesignTokens.TextPrimary)
     val secondary = ColorProvider(DesignTokens.TextSecondary)

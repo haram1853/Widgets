@@ -1,7 +1,7 @@
 package com.dotflux.widget
 
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.glance.unit.dp
+import androidx.glance.unit.sp
 
 /** Central design system: Nothing's monochrome base, ColorOS accents and glass-inspired surfaces. */
 object DesignTokens {
